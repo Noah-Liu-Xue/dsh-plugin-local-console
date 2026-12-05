@@ -11,7 +11,14 @@ async function startUpstream(handler) {
   const { port } = server.address()
   return {
     url: `http://127.0.0.1:${port}`,
-    close: () => new Promise((resolve) => server.close(resolve)),
+    // The shared keep-alive agent can keep a socket open, which makes
+    // server.close() wait forever. Drop the connections first, then close.
+    close: () =>
+      new Promise((resolve) => {
+        disposeUpstream()
+        if (typeof server.closeAllConnections === 'function') server.closeAllConnections()
+        server.close(() => resolve())
+      }),
   }
 }
 
