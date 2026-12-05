@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Unit tests
+        run: node --test
+      - name: Fast verification (headless)
+        run: node scripts/verify-fast.mjs --headless
+      - name: Offline end-to-end (mock upstream)
+        run: node scripts/verify-offline.mjs
+
+  sanitize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject private markers and real data
+        run: |
+          set -euo pipefail
+          # Windows paths, the original private project name and account-like ids
+          # must never appear in this repository.
+          if grep -rInE 'E:\\\\|/e/|etf-console|etf_research|target_portfolio|paper/target' \
+               --include='*.js' --include='*.mjs' --include='*.json' --include='*.md' --include='*.yml' --exclude-dir=.github .; then
+            echo "::error::private marker found"; exit 1
+          fi
+          if find . -path ./node_modules -prune -o -iname '*.png' -print | grep -q .; then
+            echo "::error::screenshots are not allowed in this repo"; exit 1
+          fi
+          if [ -d plugin_data ] && [ -n "$(find plugin_data -type f 2>/dev/null)" ]; then
+            echo "::error::plugin_data must not be committed"; exit 1
+          fi
+          echo "sanitize ok"

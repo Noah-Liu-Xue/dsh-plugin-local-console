@@ -1,0 +1,46 @@
+{
+  "name": "dsh-plugin-local-console",
+  "version": "0.1.0",
+  "description": "Read-only DSH console plugin for a local service: bounded snapshot tool, same-origin panel route, SSE stream, audit log, and an optional research-discipline skill.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Noah-Liu-Xue/dsh-plugin-local-console.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "local-first",
+    "read-only",
+    "sse"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "skills",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify-fast.mjs",
+    "verify:offline": "node scripts/verify-offline.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

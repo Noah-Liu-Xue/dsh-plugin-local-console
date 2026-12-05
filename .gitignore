@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# plugin runtime artifacts (never commit local state)
+plugin_data/
+*.log
+logs/
+
+# local overrides
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# test output
+coverage/

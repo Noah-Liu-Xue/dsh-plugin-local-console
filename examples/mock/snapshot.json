@@ -1,0 +1,20 @@
+{
+  "schema": "local-console.snapshot/1",
+  "generated_at": "2026-01-01T00:00:00.000Z",
+  "service": {
+    "name": "demo-local-service",
+    "version": "0.1.0",
+    "uptime_s": 4210
+  },
+  "counters": {
+    "requests_total": 128,
+    "errors_total": 2,
+    "queue_depth": 3
+  },
+  "items": [
+    { "id": "A-001", "label": "示例条目一", "state": "ok", "age_s": 12 },
+    { "id": "A-002", "label": "示例条目二", "state": "degraded", "age_s": 91 },
+    { "id": "A-003", "label": "示例条目三", "state": "ok", "age_s": 4 }
+  ],
+  "note": "MOCK DATA — invented values, not from any real service. See examples/mock/."
+}

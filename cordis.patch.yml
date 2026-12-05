@@ -1,0 +1,14 @@
+# local-console bundle patch: inserts one read-only Host plugin row.
+#
+# The row accepts an optional `config` object; every key is validated by the
+# plugin's Config schema (see src/lib/config.js). Keep the defaults here
+# generic and override them from your profile's own cordis.patch.yml.
+- insert:
+    - id: local-console
+      name: dsh-plugin-local-console
+      config:
+        upstreamUrl: 'http://127.0.0.1:8765'
+        snapshotPath: '/api/snapshot'
+        requestTimeoutMs: 5000
+        allowRemoteUpstream: false
+        auditEnabled: true
