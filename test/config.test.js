@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import os from 'node:os'
+import path from 'node:path'
 import { normalizeConfig, defaultConfig, Config } from '../src/lib/config.js'
 
 test('defaults point at loopback and a site path', () => {
