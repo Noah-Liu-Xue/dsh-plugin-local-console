@@ -32,8 +32,11 @@ test('rejects a non-http scheme and a relative snapshot path', () => {
 })
 
 test('rejects a pluginDataDir outside the package', () => {
+  // os.tmpdir() is absolute on every platform. A Windows literal is not
+  // absolute on Linux, so that case would fail for the wrong reason there.
+  const outside = path.resolve(os.tmpdir(), 'local-console-outside')
   assert.throws(
-    () => normalizeConfig({ pluginDataDir: 'C:\\Windows\\Temp' }),
+    () => normalizeConfig({ pluginDataDir: outside }),
     /must stay inside the plugin package/,
   )
 })
